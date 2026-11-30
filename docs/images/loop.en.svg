@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" role="img" aria-label="The loop: humans align design and scope; workers and an independent verifier run the tasks unattended; humans decide on a summary and parked questions; answers and lessons feed the next batch.">
+<style>
+.bg{fill:none}
+.card{fill:#FBFCFA;stroke:#D3DBD6;stroke-width:1.5}
+.card-run{fill:#DCE9E5;stroke:#1D5C54;stroke-width:1.5}
+.human{fill:#F4E3D6;stroke:#C26A2E;stroke-width:1.5}
+.t{font:700 26px -apple-system,'Segoe UI','PingFang SC','Hiragino Sans','Noto Sans CJK SC',sans-serif;fill:#14201E}
+.s{font:400 14px -apple-system,'Segoe UI','PingFang SC','Hiragino Sans','Noto Sans CJK SC',sans-serif;fill:#56655F}
+.chip{fill:#FBFCFA;stroke:#1D5C54;stroke-width:1.2}
+.chip-t{font:600 11.5px ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#1D5C54}
+.g{fill:#E1EFE6;stroke:#2F7A4F}.y{fill:#F7EDD2;stroke:#8A6100}.r{fill:#F6E0DC;stroke:#A9362A}
+.pill-t{font:600 12px -apple-system,'Segoe UI','PingFang SC','Hiragino Sans','Noto Sans CJK SC',sans-serif;fill:#14201E}
+.arrow{stroke:#1D5C54;stroke-width:2;fill:none}
+.ret{stroke:#C26A2E;stroke-width:2;fill:none;stroke-dasharray:6 5}
+.ret-t{font:500 13px -apple-system,'Segoe UI','PingFang SC','Hiragino Sans','Noto Sans CJK SC',sans-serif;fill:#A2521F}
+.dot{fill:#C26A2E}
+.head{fill:#1D5C54}.head-c{fill:#C26A2E}
+@media (prefers-color-scheme: dark){
+.card{fill:#18221F;stroke:#33413C}
+.card-run{fill:#14302B;stroke:#5FB3A5}
+.human{fill:#3A2618;stroke:#E0894A}
+.t{fill:#E8EEEB}.s{fill:#9FB0A9}
+.chip{fill:#0F1A17;stroke:#5FB3A5}.chip-t{fill:#7FCDBF}
+.g{fill:#183326;stroke:#5DBB86}.y{fill:#3A2F10;stroke:#D7A93B}.r{fill:#3D1F1B;stroke:#E07A6C}
+.pill-t{fill:#E8EEEB}
+.arrow{stroke:#5FB3A5}.head{fill:#5FB3A5}
+.ret{stroke:#E0894A}.ret-t{fill:#E0894A}.head-c{fill:#E0894A}.dot{fill:#E0894A}
+}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker><marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="head-c"/></marker></defs>
+<rect x="16" y="56" width="200" height="160" rx="14" class="human"/>
+<circle cx="46" cy="86" r="6" class="dot"/>
+<text x="116" y="128" class="t" text-anchor="middle">Align</text>
+<text x="116" y="160" class="s" text-anchor="middle">humans + planner</text>
+<text x="116" y="184" class="s" text-anchor="middle">design · scope · tiers</text>
+<rect x="262" y="30" width="436" height="212" rx="14" class="card-run"/>
+<text x="480" y="70" class="t" text-anchor="middle">Run</text>
+<text x="480" y="94" class="s" text-anchor="middle">unattended, any time</text>
+<rect x="280" y="110" width="72" height="32" rx="7" class="chip"/>
+<text x="316" y="130" class="chip-t" text-anchor="middle">dispatch</text>
+<line x1="353" y1="126" x2="363" y2="126" class="arrow" marker-end="url(#ahs)"/>
+<rect x="364" y="110" width="72" height="32" rx="7" class="chip"/>
+<text x="400" y="130" class="chip-t" text-anchor="middle">worker</text>
+<line x1="437" y1="126" x2="447" y2="126" class="arrow" marker-end="url(#ahs)"/>
+<rect x="448" y="110" width="72" height="32" rx="7" class="chip"/>
+<text x="484" y="130" class="chip-t" text-anchor="middle">checks</text>
+<line x1="521" y1="126" x2="531" y2="126" class="arrow" marker-end="url(#ahs)"/>
+<rect x="532" y="110" width="72" height="32" rx="7" class="chip"/>
+<text x="568" y="130" class="chip-t" text-anchor="middle">verifier</text>
+<line x1="605" y1="126" x2="615" y2="126" class="arrow" marker-end="url(#ahs)"/>
+<rect x="616" y="110" width="72" height="32" rx="7" class="chip"/>
+<text x="652" y="130" class="chip-t" text-anchor="middle">merge</text>
+<text x="480" y="170" class="s" text-anchor="middle">who decides the merge</text>
+<rect x="290" y="182" width="120" height="30" rx="15" class="g" stroke-width="1.2"/>
+<text x="350.0" y="202" class="pill-t" text-anchor="middle">green: checks</text>
+<rect x="420" y="182" width="120" height="30" rx="15" class="y" stroke-width="1.2"/>
+<text x="480.0" y="202" class="pill-t" text-anchor="middle">yellow: verifier</text>
+<rect x="550" y="182" width="120" height="30" rx="15" class="r" stroke-width="1.2"/>
+<text x="610.0" y="202" class="pill-t" text-anchor="middle">red: human</text>
+<rect x="744" y="56" width="200" height="160" rx="14" class="human"/>
+<circle cx="774" cy="86" r="6" class="dot"/>
+<text x="844" y="128" class="t" text-anchor="middle">Decide</text>
+<text x="844" y="160" class="s" text-anchor="middle">humans, whenever</text>
+<text x="844" y="184" class="s" text-anchor="middle">summary · questions</text>
+<line x1="218" y1="136" x2="258" y2="136" class="arrow" marker-end="url(#ah)"/>
+<line x1="700" y1="136" x2="740" y2="136" class="arrow" marker-end="url(#ah)"/>
+<path d="M844,218 C844,296 116,296 116,222" class="ret" marker-end="url(#ahc)"/>
+<text x="480" y="318" class="ret-t" text-anchor="middle">answers and lessons feed the next batch</text>
+</svg>
