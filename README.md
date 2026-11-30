@@ -28,6 +28,14 @@ state, finds the gaps, and builds the infrastructure **beside the product code**
 humans spend their time on design and scope; everything else advances unattended; humans come back to one summary
 and a short list of decisions.
 
+## See it run
+
+<img src="docs/images/demo.svg" width="900" alt="Terminal replay of the smoke test: the audit lists missing pieces, the dispatcher plans which tasks start, and the run summary shows a yellow-tier task merged on the independent verifier's verdict.">
+
+<sub>A replay of real output from the smoke test, with some rows omitted and long paths shortened: the audit shows what
+is missing, the dispatcher plans what starts, and the run summary shows a yellow-tier task merged on the independent
+verifier's verdict.</sub>
+
 ## How it works
 
 ### The loop: align, run, decide
@@ -211,7 +219,7 @@ scripts/dispatch.py            reference dispatcher: workspaces, tiers, serializ
 scripts/render_prompt.py       role prompt renderer
 scripts/verdict_exit.py        verifier verdict to exit code
 scripts/tests/                 unit and end-to-end tests with fake agents
-docs/images/                   README diagrams and their generator
+docs/images/                   README diagrams and their generators
 ```
 
 Scripts need Python 3.9+ and only the standard library; the dispatcher runs on macOS and Linux.

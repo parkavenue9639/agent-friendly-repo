@@ -57,6 +57,7 @@ STYLE = """
 .ret{stroke:#C26A2E;stroke-width:2;fill:none;stroke-dasharray:6 5}
 .ret-t{font:500 13px -apple-system,'Segoe UI','PingFang SC','Hiragino Sans','Noto Sans CJK SC',sans-serif;fill:#A2521F}
 .dot{fill:#C26A2E}
+.tokc{fill:#C26A2E}.glow{fill:#1D5C54}.glow-t{fill:#FBFCFA}
 .head{fill:#1D5C54}.head-c{fill:#C26A2E}
 @media (prefers-color-scheme: dark){
 .card{fill:#18221F;stroke:#33413C}
@@ -68,8 +69,40 @@ STYLE = """
 .pill-t{fill:#E8EEEB}
 .arrow{stroke:#5FB3A5}.head{fill:#5FB3A5}
 .ret{stroke:#E0894A}.ret-t{fill:#E0894A}.head-c{fill:#E0894A}.dot{fill:#E0894A}
+.tokc{fill:#F0A060}.glow{fill:#5FB3A5}.glow-t{fill:#0F1A17}
 }
 """
+
+
+LOOP_S = 9.0  # seconds per animation loop
+
+
+def bezier(p0, p1, p2, p3, n: int) -> list[tuple[float, float]]:
+    pts = []
+    for i in range(n + 1):
+        u = i / n
+        a, b, c, d = (1 - u) ** 3, 3 * (1 - u) ** 2 * u, 3 * (1 - u) * u ** 2, u ** 3
+        pts.append((a * p0[0] + b * p1[0] + c * p2[0] + d * p3[0], a * p0[1] + b * p1[1] + c * p2[1] + d * p3[1]))
+    return pts
+
+
+def motion_css() -> str:
+    """One task token: into Run, through the chips (which light up in turn), out to Decide, back along the loop."""
+    frames = ["0%{transform:translate(206px,136px);opacity:0}", "1%{transform:translate(206px,136px);opacity:1}",
+              "8%{transform:translate(258px,136px);opacity:1}", "9%,56%{transform:translate(258px,136px);opacity:0}",
+              "57%{transform:translate(700px,136px);opacity:1}", "64%{transform:translate(740px,136px);opacity:1}",
+              "66%{transform:translate(844px,218px);opacity:1}"]
+    arc = bezier((844, 218), (844, 296), (116, 296), (116, 222), 16)
+    for i, (x, y) in enumerate(arc[1:], start=1):
+        frames.append(f"{66 + i * 30 / 16:.2f}%{{transform:translate({x:.1f}px,{y:.1f}px);opacity:1}}")
+    frames.append("97%,100%{transform:translate(116px,222px);opacity:0}")
+    css = [f"@keyframes tok{{{''.join(frames)}}}.tok{{animation:tok {LOOP_S}s linear infinite;opacity:0}}"]
+    for i in range(5):  # chips light up one after another while the token is inside Run
+        a, b = 10 + i * 9, 19 + i * 9
+        css.append(f"@keyframes c{i}{{0%,{a}%,{b}%,100%{{fill-opacity:0}}{a + 1}%,{b - 1}%{{fill-opacity:1}}}}"
+                   f".glow{i}{{animation:c{i} {LOOP_S}s linear infinite;fill-opacity:0}}")
+    css.append("@media (prefers-reduced-motion: reduce){.tok,.glow0,.glow1,.glow2,.glow3,.glow4{animation:none}}")
+    return "".join(css)
 
 
 def text(x: float, y: float, cls: str, s: str, anchor: str = "middle") -> str:
@@ -78,7 +111,7 @@ def text(x: float, y: float, cls: str, s: str, anchor: str = "middle") -> str:
 
 def build(lab: dict) -> str:
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" role="img" aria-label="{escape(lab["aria"])}">',
-           f"<style>{STYLE}</style>",
+           f"<style>{STYLE}{motion_css()}</style>",
            '<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">'
            '<path d="M0,0 L10,5 L0,10 z" class="head"/></marker>'
            '<marker id="ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto">'
@@ -96,6 +129,8 @@ def build(lab: dict) -> str:
     for i, chip in enumerate(lab["chips"]):
         out.append(f'<rect x="{x}" y="110" width="72" height="32" rx="7" class="chip"/>')
         out.append(text(x + 36, 130, "chip-t", chip))
+        out.append(f'<g class="glow{i}"><rect x="{x}" y="110" width="72" height="32" rx="7" class="glow"/>'
+                   f'{text(x + 36, 130, "chip-t glow-t", chip)}</g>')
         if i < len(lab["chips"]) - 1:
             out.append(f'<line x1="{x + 73}" y1="126" x2="{x + 83}" y2="126" class="arrow" marker-end="url(#ahs)"/>')
         x += 84
@@ -113,7 +148,8 @@ def build(lab: dict) -> str:
     out += ['<line x1="218" y1="136" x2="258" y2="136" class="arrow" marker-end="url(#ah)"/>',
             '<line x1="700" y1="136" x2="740" y2="136" class="arrow" marker-end="url(#ah)"/>',
             '<path d="M844,218 C844,296 116,296 116,222" class="ret" marker-end="url(#ahc)"/>',
-            text(480, 318, "ret-t", lab["loop"])]
+            text(480, 318, "ret-t", lab["loop"]),
+            '<circle r="7" class="tokc tok" cx="0" cy="0"/>']
     out.append("</svg>")
     return "\n".join(out) + "\n"
 

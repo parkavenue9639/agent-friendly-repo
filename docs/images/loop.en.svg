@@ -14,6 +14,7 @@
 .ret{stroke:#C26A2E;stroke-width:2;fill:none;stroke-dasharray:6 5}
 .ret-t{font:500 13px -apple-system,'Segoe UI','PingFang SC','Hiragino Sans','Noto Sans CJK SC',sans-serif;fill:#A2521F}
 .dot{fill:#C26A2E}
+.tokc{fill:#C26A2E}.glow{fill:#1D5C54}.glow-t{fill:#FBFCFA}
 .head{fill:#1D5C54}.head-c{fill:#C26A2E}
 @media (prefers-color-scheme: dark){
 .card{fill:#18221F;stroke:#33413C}
@@ -25,8 +26,9 @@
 .pill-t{fill:#E8EEEB}
 .arrow{stroke:#5FB3A5}.head{fill:#5FB3A5}
 .ret{stroke:#E0894A}.ret-t{fill:#E0894A}.head-c{fill:#E0894A}.dot{fill:#E0894A}
+.tokc{fill:#F0A060}.glow{fill:#5FB3A5}.glow-t{fill:#0F1A17}
 }
-</style>
+@keyframes tok{0%{transform:translate(206px,136px);opacity:0}1%{transform:translate(206px,136px);opacity:1}8%{transform:translate(258px,136px);opacity:1}9%,56%{transform:translate(258px,136px);opacity:0}57%{transform:translate(700px,136px);opacity:1}64%{transform:translate(740px,136px);opacity:1}66%{transform:translate(844px,218px);opacity:1}67.88%{transform:translate(835.8px,231.7px);opacity:1}69.75%{transform:translate(812.7px,243.6px);opacity:1}71.62%{transform:translate(776.8px,253.7px);opacity:1}73.50%{transform:translate(730.2px,261.9px);opacity:1}75.38%{transform:translate(675.2px,268.4px);opacity:1}77.25%{transform:translate(613.7px,273.1px);opacity:1}79.12%{transform:translate(547.9px,275.9px);opacity:1}81.00%{transform:translate(480.0px,277.0px);opacity:1}82.88%{transform:translate(412.1px,276.3px);opacity:1}84.75%{transform:translate(346.3px,273.8px);opacity:1}86.62%{transform:translate(284.8px,269.6px);opacity:1}88.50%{transform:translate(229.8px,263.6px);opacity:1}90.38%{transform:translate(183.2px,255.8px);opacity:1}92.25%{transform:translate(147.3px,246.3px);opacity:1}94.12%{transform:translate(124.2px,235.0px);opacity:1}96.00%{transform:translate(116.0px,222.0px);opacity:1}97%,100%{transform:translate(116px,222px);opacity:0}}.tok{animation:tok 9.0s linear infinite;opacity:0}@keyframes c0{0%,10%,19%,100%{fill-opacity:0}11%,18%{fill-opacity:1}}.glow0{animation:c0 9.0s linear infinite;fill-opacity:0}@keyframes c1{0%,19%,28%,100%{fill-opacity:0}20%,27%{fill-opacity:1}}.glow1{animation:c1 9.0s linear infinite;fill-opacity:0}@keyframes c2{0%,28%,37%,100%{fill-opacity:0}29%,36%{fill-opacity:1}}.glow2{animation:c2 9.0s linear infinite;fill-opacity:0}@keyframes c3{0%,37%,46%,100%{fill-opacity:0}38%,45%{fill-opacity:1}}.glow3{animation:c3 9.0s linear infinite;fill-opacity:0}@keyframes c4{0%,46%,55%,100%{fill-opacity:0}47%,54%{fill-opacity:1}}.glow4{animation:c4 9.0s linear infinite;fill-opacity:0}@media (prefers-reduced-motion: reduce){.tok,.glow0,.glow1,.glow2,.glow3,.glow4{animation:none}}</style>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker><marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="head-c"/></marker></defs>
 <rect x="16" y="56" width="200" height="160" rx="14" class="human"/>
 <circle cx="46" cy="86" r="6" class="dot"/>
@@ -38,18 +40,23 @@
 <text x="480" y="94" class="s" text-anchor="middle">unattended, any time</text>
 <rect x="280" y="110" width="72" height="32" rx="7" class="chip"/>
 <text x="316" y="130" class="chip-t" text-anchor="middle">dispatch</text>
+<g class="glow0"><rect x="280" y="110" width="72" height="32" rx="7" class="glow"/><text x="316" y="130" class="chip-t glow-t" text-anchor="middle">dispatch</text></g>
 <line x1="353" y1="126" x2="363" y2="126" class="arrow" marker-end="url(#ahs)"/>
 <rect x="364" y="110" width="72" height="32" rx="7" class="chip"/>
 <text x="400" y="130" class="chip-t" text-anchor="middle">worker</text>
+<g class="glow1"><rect x="364" y="110" width="72" height="32" rx="7" class="glow"/><text x="400" y="130" class="chip-t glow-t" text-anchor="middle">worker</text></g>
 <line x1="437" y1="126" x2="447" y2="126" class="arrow" marker-end="url(#ahs)"/>
 <rect x="448" y="110" width="72" height="32" rx="7" class="chip"/>
 <text x="484" y="130" class="chip-t" text-anchor="middle">checks</text>
+<g class="glow2"><rect x="448" y="110" width="72" height="32" rx="7" class="glow"/><text x="484" y="130" class="chip-t glow-t" text-anchor="middle">checks</text></g>
 <line x1="521" y1="126" x2="531" y2="126" class="arrow" marker-end="url(#ahs)"/>
 <rect x="532" y="110" width="72" height="32" rx="7" class="chip"/>
 <text x="568" y="130" class="chip-t" text-anchor="middle">verifier</text>
+<g class="glow3"><rect x="532" y="110" width="72" height="32" rx="7" class="glow"/><text x="568" y="130" class="chip-t glow-t" text-anchor="middle">verifier</text></g>
 <line x1="605" y1="126" x2="615" y2="126" class="arrow" marker-end="url(#ahs)"/>
 <rect x="616" y="110" width="72" height="32" rx="7" class="chip"/>
 <text x="652" y="130" class="chip-t" text-anchor="middle">merge</text>
+<g class="glow4"><rect x="616" y="110" width="72" height="32" rx="7" class="glow"/><text x="652" y="130" class="chip-t glow-t" text-anchor="middle">merge</text></g>
 <text x="480" y="170" class="s" text-anchor="middle">who decides the merge</text>
 <rect x="290" y="182" width="120" height="30" rx="15" class="g" stroke-width="1.2"/>
 <text x="350.0" y="202" class="pill-t" text-anchor="middle">green: checks</text>
@@ -66,4 +73,5 @@
 <line x1="700" y1="136" x2="740" y2="136" class="arrow" marker-end="url(#ah)"/>
 <path d="M844,218 C844,296 116,296 116,222" class="ret" marker-end="url(#ahc)"/>
 <text x="480" y="318" class="ret-t" text-anchor="middle">answers and lessons feed the next batch</text>
+<circle r="7" class="tokc tok" cx="0" cy="0"/>
 </svg>

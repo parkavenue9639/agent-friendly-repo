@@ -25,6 +25,13 @@
 这个 skill 补上的就是这一块。把它交给一个新项目或已有项目，agent 会先读懂仓库现状、找出缺口，然后在**产品代码之外**
 补齐基建，直到工作变成这样：人把时间花在方案和范围上；其余的事无人值守地推进；人回来时只需要看一份汇总和几个待决问题。
 
+## 看它跑一遍
+
+<img src="docs/images/demo.svg" width="900" alt="冒烟测试的终端回放：审计列出缺失的部分，调度器给出派活计划，运行汇总显示一个黄区任务由独立 verifier 判定后合入。">
+
+<sub>冒烟测试真实输出的回放（省略了部分行、缩短了长路径）：审计列出还缺什么，调度器给出哪些任务先开始，
+运行汇总显示一个黄区任务由独立 verifier 判定后合入。</sub>
+
 ## 它怎么运转
 
 ### 核心循环：对齐、推进、拍板
@@ -200,7 +207,7 @@ scripts/dispatch.py            参考调度器：工作区、级别、逐个合�
 scripts/render_prompt.py       角色提示词渲染
 scripts/verdict_exit.py        verifier 判定转退出码
 scripts/tests/                 用假 agent 的单元测试和端到端测试
-docs/images/                   README 配图及其生成脚本
+docs/images/                   README 配图及其生成脚本（含动画）
 ```
 
 脚本只需要 Python 3.9+ 和标准库；调度器支持 macOS 和 Linux。
